@@ -48,7 +48,7 @@ public class LocalMealSearch extends AppCompatActivity {
 
        submittedQuery = search;
 
-        if (search.isEmpty()) {
+        if (submittedQuery.isEmpty()) {
             searchInput.setError("Enter a meal or ingredient");
             resultsText.setText("");
             return;
@@ -57,8 +57,6 @@ public class LocalMealSearch extends AppCompatActivity {
         searchButton.setEnabled(false);
         resultsText.setText("Searching...");
 
-        // Room queries must run away from the main UI thread.
-        // https://developer.android.com/training/data-storage/room/async-queries
         new Thread(() -> {
 
             try {
@@ -66,7 +64,7 @@ public class LocalMealSearch extends AppCompatActivity {
                         MealDatabase.getInstance(getApplicationContext());
 
                 List<MealEntity> meals =
-                        database.mealDao().searchMeals(search);
+                        database.mealDao().searchMeals(submittedQuery);
 
                 runOnUiThread(() -> {
                     displayMeals(meals);

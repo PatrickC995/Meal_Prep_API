@@ -28,6 +28,7 @@ public class MealTitleSearch extends AppCompatActivity {
             "https://www.themealdb.com/api/json/v1/1/search.php";
 
     private EditText titleInput;
+    private Button exitButton;
     private LinearLayout titleResults;
     private ImageView mealImage;
     private RequestQueue requestQueue;
@@ -43,12 +44,12 @@ public class MealTitleSearch extends AppCompatActivity {
         setContentView(R.layout.activity_meal_title_search);
 
         titleInput = findViewById(R.id.meal_title_input);
+        exitButton = findViewById(R.id.exit_button);
         titleResults = findViewById(R.id.meal_title_results);
         mealImage = findViewById(R.id.selected_meal_image);
         statusText = findViewById(R.id.status_text);
         requestQueue = Volley.newRequestQueue(getApplicationContext());
 
-        Button exitButton = findViewById(R.id.exit_button);
         exitButton.setOnClickListener(v -> finish());
 
         Button searchButton = findViewById(R.id.search_meal_titles_button);
