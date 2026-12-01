@@ -8,6 +8,18 @@
       <entry key="app">
         <State />
       </entry>
+      <entry key="blankMealNameShowsError()">
+        <State />
+      </entry>
+      <entry key="mixedCaseIngredientResultSurvivesRecreation()">
+        <State />
+      </entry>
+      <entry key="submittingCorrectedMealTitleClearsError()">
+        <State />
+      </entry>
+      <entry key="unknownIngredientShowsNoMatches()">
+        <State />
+      </entry>
     </value>
   </component>
 </project>

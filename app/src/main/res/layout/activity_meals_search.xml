@@ -1,32 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
+    style="@style/MealScreen"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="24dp"
     tools:context=".MealsSearch">
 
     <TextView
+        style="@style/MealHeading"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Search for a meal"
-        android:textSize="24sp"
-        android:textStyle="bold" />
+        android:text="Search for a meal" />
 
     <EditText
         android:id="@+id/meal_name_input"
+        style="@style/MealInput"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:minHeight="48dp"
         android:hint="Enter the full meal name"
         android:inputType="textCapSentences"
         android:maxLines="1" />
 
     <Button
         android:id="@+id/search_button"
+        style="@style/MealButton"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
@@ -35,39 +33,38 @@
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1">
+        android:layout_weight="1"
+        android:layout_marginTop="16dp">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
-
+            android:orientation="vertical"
+            android:paddingBottom="16dp">
 
             <TextView
                 android:id="@+id/status_text"
+                style="@style/MealBodyText"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:accessibilityLiveRegion="polite"
-                android:textSize="16sp" />
+                android:accessibilityLiveRegion="polite" />
 
             <ImageView
                 android:id="@+id/meal_image"
                 android:layout_width="match_parent"
                 android:layout_height="220dp"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="12dp"
                 android:contentDescription="Meal photograph"
                 android:scaleType="fitCenter"
                 android:visibility="gone" />
 
             <TextView
                 android:id="@+id/meal_details_text"
+                style="@style/MealBodyText"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:autoLink="web"
-                android:paddingBottom="24dp"
-                android:textSize="18sp" />
+                android:layout_marginTop="12dp"
+                android:autoLink="web" />
 
         </LinearLayout>
 
@@ -75,6 +72,7 @@
 
     <Button
         android:id="@+id/exit_button"
+        style="@style/MealExitButton"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
