@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <color name="meal_background">#F5F5F5</color>
+    <color name="meal_heading">#191919</color>
+    <color name="meal_body">#333333</color>
+    <color name="meal_muted">#595959</color>
+    <color name="meal_primary_button">#292929</color>
+    <color name="meal_secondary_button">#E0E0E0</color>
+    <color name="meal_on_primary">#FFFFFF</color>
+
+    <!-- Shared by the outer LinearLayout on all four screens. -->
+    <style name="MealScreen">
+        <item name="android:background">@color/meal_background</item>
+        <item name="android:padding">20dp</item>
+    </style>
+
+    <style name="MealHeading">
+        <item name="android:textColor">@color/meal_heading</item>
+        <item name="android:textSize">24sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:layout_marginBottom">16dp</item>
+    </style>
+
+    <style name="MealInput">
+        <item name="android:minHeight">48dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">@color/meal_heading</item>
+        <item name="android:textColorHint">@color/meal_muted</item>
+        <item name="backgroundTint">@color/meal_muted</item>
+    </style>
+
+    <style name="MealButton">
+        <item name="android:minHeight">48dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@color/meal_on_primary</item>
+        <item name="backgroundTint">@color/meal_primary_button</item>
+    </style>
+
+    <style name="MealExitButton" parent="MealButton">
+        <item name="android:textColor">@color/meal_heading</item>
+        <item name="backgroundTint">@color/meal_secondary_button</item>
+    </style>
+
+    <style name="MealBodyText">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">@color/meal_body</item>
+        <item name="android:textColorLink">@color/meal_body</item>
+        <item name="android:lineSpacingExtra">2dp</item>
+    </style>
+
+</resources>
