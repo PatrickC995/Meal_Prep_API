@@ -87,6 +87,8 @@ public class MealTitleSearch extends AppCompatActivity {
             titleInput.setError("Enter part of a meal title");
             return;
         }
+
+        titleInput.setError(null);
         pendingQuery = query;
         displayedMeals = new JSONArray();
         selectedTitle = "";
