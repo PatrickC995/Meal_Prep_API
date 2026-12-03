@@ -99,14 +99,12 @@ public class MealsSearch extends AppCompatActivity {
         submittedName = enteredName;
         displayedImageUrl = "";
 
-        // Remove the previous result.
         requestQueue.cancelAll("mealSearch");
         mealDetailsText.setText("");
         mealImage.setImageDrawable(null);
         mealImage.setVisibility(View.GONE);
         statusText.setText("");
 
-        // Reject an empty input.
         if (enteredName.isEmpty()) {
             mealNameInput.setError("Enter a meal name");
             return;
@@ -130,7 +128,6 @@ public class MealsSearch extends AppCompatActivity {
                         JSONArray meals =
                                 response.optJSONArray("meals");
 
-                        // The API found no results.
                         if (meals == null) {
                             statusText.setText(
                                     "No meals found. Check the spelling and try again."
@@ -139,7 +136,6 @@ public class MealsSearch extends AppCompatActivity {
                             return;
                         }
 
-                        // Check every returned meal for an exact match.
                         for (int i = 0; i < meals.length(); i++) {
 
                             JSONObject meal = meals.getJSONObject(i);
@@ -157,7 +153,6 @@ public class MealsSearch extends AppCompatActivity {
                             }
                         }
 
-                        // Results existed, but none matched exactly.
                         statusText.setText(
                                 "No exact match found. Enter the full meal name."
                         );
@@ -277,7 +272,6 @@ public class MealsSearch extends AppCompatActivity {
         });
     }
 
-    // Convert missing or null API values into empty strings.
     private String getText(JSONObject object, String key) {
 
         if (object.isNull(key)) {
@@ -287,7 +281,6 @@ public class MealsSearch extends AppCompatActivity {
         return object.optString(key, "").trim();
     }
 
-    // Display a readable message for empty optional details.
     private String displayValue(String value) {
 
         if (value == null || value.trim().isEmpty()) {
