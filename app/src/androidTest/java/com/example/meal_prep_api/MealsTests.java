@@ -136,7 +136,6 @@ public class MealsTests {
         try (ActivityScenario<MealsSearch> screen =
                      ActivityScenario.launch(MealsSearch.class)) {
 
-            // The API can return Chicken Marengo, but "Mareng" is only part of its name.
             searchMeal("Mareng");
 
             waitForText(screen, R.id.status_text,
@@ -203,7 +202,6 @@ public class MealsTests {
             onView(withId(R.id.meal_title_input))
                     .check(matches(hasErrorText("Enter part of a meal title")));
 
-            // Enter a valid title and press Search again.
             searchTitle("Chicken");
 
             screen.onActivity(activity -> {
@@ -249,8 +247,6 @@ public class MealsTests {
         onView(withId(buttonId)).perform(click());
     }
 
-    // Room and Volley return results after the button click.
-    // Stop waiting as soon as the expected text appears.
     private void waitForText(ActivityScenario<?> screen,
                              int textViewId,
                              String expected) {
@@ -274,3 +270,5 @@ public class MealsTests {
         fail("Expected to find: " + expected + "\nActual text: " + actual.get());
     }
 }
+
+// AI was used for some syntax guidance
